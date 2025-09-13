@@ -1,0 +1,40 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --primary: hsl(142, 90%, 50%);
+    --secondary: hsl(231, 48%, 48%);
+    --accent: hsl(39, 100%, 50%);
+    --background: hsl(222, 26%, 31%);
+    --surface: hsl(224, 23%, 36%);
+    --success: hsl(160, 100%, 40%);
+    --warning: hsl(45, 100%, 50%);
+    --error: hsl(0, 100%, 50%);
+  }
+
+  * {
+    border-color: theme(colors.surface);
+  }
+
+  body {
+    background-color: theme(colors.background);
+    color: white;
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-primary text-black font-semibold px-6 py-3 rounded-md hover:opacity-90 transition-opacity;
+  }
+
+  .btn-secondary {
+    @apply bg-surface text-white border border-surface font-semibold px-6 py-3 rounded-md hover:bg-opacity-80 transition-all;
+  }
+
+  .glass-card {
+    @apply bg-surface bg-opacity-80 backdrop-blur-sm border border-surface rounded-lg shadow-card;
+  }
+}
